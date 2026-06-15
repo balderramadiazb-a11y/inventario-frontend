@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inventario NoSQL</title>
+<title>Inventario NoSQL CRUD</title>
 
 <style>
 body {
@@ -13,7 +13,7 @@ body {
 }
 
 .container {
-    max-width: 600px;
+    max-width: 800px;
     margin: 0 auto;
 }
 
@@ -26,10 +26,13 @@ body {
 }
 
 input, button {
-    width: 100%;
     padding: 10px;
     margin: 8px 0;
     box-sizing: border-box;
+}
+
+input {
+    width: 100%;
 }
 
 button {
@@ -38,6 +41,23 @@ button {
     border: none;
     cursor: pointer;
     font-weight: bold;
+    border-radius: 4px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.btn-guardar {
+    width: 100%;
+}
+
+.btn-editar {
+    background: #ffaa00;
+}
+
+.btn-eliminar {
+    background: #cc0000;
 }
 
 table {
@@ -64,11 +84,11 @@ th {
 
 <div class="container">
 
-<h2>📦 Panel de Inventario (MongoDB Atlas)</h2>
+<h2>📦 Panel de Inventario Full CRUD</h2>
 
 <div class="card">
 
-<h3>Registrar Producto</h3>
+<h3>Registrar / Editar Producto</h3>
 
 <form id="formProducto">
 
@@ -78,7 +98,7 @@ th {
 
 <input type="number" id="existencia" placeholder="Cantidad" required>
 
-<button type="submit">Enviar a la Nube</button>
+<button type="submit" class="btn-guardar" id="btnGuardar">Guardar Producto</button>
 
 </form>
 
@@ -95,6 +115,7 @@ th {
 <th>Artículo</th>
 <th>Precio</th>
 <th>Stock</th>
+<th>Acciones</th>
 </tr>
 </thead>
 
